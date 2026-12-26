@@ -1,0 +1,96 @@
+{
+ "events": [
+  {
+   "id": "drivebc.ca/RIDE-100556",
+   "headline": "CONSTRUCTION",
+   "status": "ACTIVE",
+   "updated": "2026-10-16T14:29:44-07:00",
+   "description": "Road construction from Highway 1, In Saanich. Periodic night work with 5min stoppages.",
+   "event_type": "CONSTRUCTION",
+   "severity": "MAJOR",
+   "roads": [
+    {
+     "name": "Highway 1",
+     "from": "Trans-Canada Highway",
+     "direction": "BOTH",
+     "state": "ALL_LANES_OPEN"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Vancouver Island District",
+     "id": "drivebc.ca/2"
+    }
+   ]
+  },
+  {
+   "id": "drivebc.ca/RIDE-101668",
+   "headline": "INCIDENT",
+   "status": "ACTIVE",
+   "updated": "2026-11-02T14:38:30-07:00",
+   "description": "Washout at Little Lake-Quesnel River Road. Closed.",
+   "event_type": "INCIDENT",
+   "severity": "MAJOR",
+   "roads": [
+    {
+     "name": "Other Roads",
+     "from": "Little Lake-Quesnel River Road",
+     "direction": "BOTH",
+     "state": "CLOSED"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Cariboo District",
+     "id": "drivebc.ca/7"
+    }
+   ]
+  },
+  {
+   "id": "drivebc.ca/RIDE-112086",
+   "headline": "INCIDENT",
+   "status": "ACTIVE",
+   "updated": "2026-12-24T15:00:10-07:00",
+   "description": "Adverse weather from Highway 16, At Brandt Road to At Wiggins Road.",
+   "event_type": "INCIDENT",
+   "severity": "MAJOR",
+   "roads": [
+    {
+     "name": "Highway 16",
+     "from": "Highway 16",
+     "direction": "BOTH",
+     "state": "ALL_LANES_OPEN"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Skeena District",
+     "id": "drivebc.ca/11"
+    }
+   ]
+  },
+  {
+   "id": "drivebc.ca/RIDE-104935",
+   "headline": "CONSTRUCTION",
+   "status": "ACTIVE",
+   "updated": "2026-10-31T14:02:24-07:00",
+   "description": "Road construction from Highway 1, In Langley - District and 256th Street to In Abbotsford and Lefeuvre Road. Closed. Detour in effect.",
+   "event_type": "CONSTRUCTION",
+   "severity": "MAJOR",
+   "roads": [
+    {
+     "name": "Highway 1",
+     "from": "Trans-Canada Highway",
+     "direction": "E",
+     "state": "CLOSED"
+    }
+   ],
+   "areas": [
+    {
+     "name": "Lower Mainland District",
+     "id": "drivebc.ca/1"
+    }
+   ]
+  }
+ ]
+}

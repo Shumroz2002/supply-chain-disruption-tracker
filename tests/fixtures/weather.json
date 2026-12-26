@@ -1,0 +1,1 @@
+{"latitude":43.67227,"longitude":-79.75425,"timezone":"America/Toronto","daily_units":{"time":"iso8601","snowfall_sum":"cm","precipitation_sum":"mm","wind_gusts_10m_max":"km/h"},"daily":{"time":["2026-12-25","2026-12-26","2026-12-27"],"snowfall_sum":[0.00,0.00,2.29],"precipitation_sum":[0.00,0.00,3.98],"wind_gusts_10m_max":[64.4,59.4,27.0]}}
