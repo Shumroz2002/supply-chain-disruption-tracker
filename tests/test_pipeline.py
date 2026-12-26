@@ -83,11 +83,13 @@ def test_report_lists_current_problems_only(conn, fake_sources, forecasts):
     forecasts[0]["daily"]["snowfall_sum"] = [40, 20, 0]
     pipeline.run_pipeline(conn, None)
     report = build_report(conn)
-    assert "**2 high** and **1 medium**" in report
+    assert "| Vancouver → Calgary | 🔴 High | Vancouver " in report
+    assert "| Windsor → Brampton | 🟢 Low | No problems found |" in report
     assert f"| high | weather | Vancouver | {today} | Snow 20 cm |" in report
     assert "Highway 16 (Skeena District)" in report
     assert "2020-01-01" not in report
     assert "| roads | success | 4 |" in report
+    assert "Could not update" not in report
 
 
 def test_missing_database_url(monkeypatch, capsys):

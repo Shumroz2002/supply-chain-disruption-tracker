@@ -13,7 +13,7 @@ from pathlib import Path
 import psycopg
 
 from tracker.extract import make_session
-from tracker.load import create_schema
+from tracker.load import create_schema, load_routes
 from tracker.pipeline import run_pipeline
 from tracker.report import build_report
 
@@ -22,6 +22,7 @@ def run_once(database_url: str, report_path: str | None) -> bool:
     """Run the pipeline once, then print the report and optionally save it."""
     with psycopg.connect(database_url) as conn, make_session() as session:
         create_schema(conn)
+        load_routes(conn)
         ok = run_pipeline(conn, session)
         report = build_report(conn)
     print(report)

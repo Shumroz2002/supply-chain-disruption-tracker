@@ -1,6 +1,8 @@
 """Load: save clean rows to PostgreSQL. Loading the same data twice changes nothing."""
 from pathlib import Path
 
+from tracker.config import ROUTES
+
 SCHEMA = Path(__file__).resolve().parent.parent / "sql" / "schema.sql"
 
 WEATHER_UPSERT = """
@@ -20,14 +22,18 @@ ON CONFLICT (hub, forecast_date) DO UPDATE SET
 
 # first_seen is left alone on conflict, so it keeps the time we first saw the event
 ROAD_UPSERT = """
-INSERT INTO road_events (event_id, event_type, road, area, severity, detail, updated_at)
-VALUES (%(event_id)s, %(event_type)s, %(road)s, %(area)s, %(severity)s, %(detail)s,
-        %(updated_at)s)
+INSERT INTO road_events
+    (event_id, event_type, road, direction, area, severity, summary, detail, updated_at)
+VALUES
+    (%(event_id)s, %(event_type)s, %(road)s, %(direction)s, %(area)s, %(severity)s,
+     %(summary)s, %(detail)s, %(updated_at)s)
 ON CONFLICT (event_id) DO UPDATE SET
     event_type = EXCLUDED.event_type,
     road = EXCLUDED.road,
+    direction = EXCLUDED.direction,
     area = EXCLUDED.area,
     severity = EXCLUDED.severity,
+    summary = EXCLUDED.summary,
     detail = EXCLUDED.detail,
     updated_at = EXCLUDED.updated_at,
     last_seen = now(),
@@ -38,6 +44,20 @@ ON CONFLICT (event_id) DO UPDATE SET
 def create_schema(conn) -> None:
     """Create the tables and views if they are missing."""
     conn.execute(SCHEMA.read_text(encoding="utf-8"))
+    conn.commit()
+
+
+def load_routes(conn) -> None:
+    """Replace the saved routes with the ones in config.py."""
+    with conn.transaction(), conn.cursor() as cur:
+        cur.execute("DELETE FROM routes")  # also clears stops and highways (ON DELETE CASCADE)
+        for route_id, (stops, highways, directions) in enumerate(ROUTES, start=1):
+            cur.execute("INSERT INTO routes VALUES (%s, %s, %s)",
+                        (route_id, " → ".join(stops), directions))
+            cur.executemany("INSERT INTO route_stops VALUES (%s, %s)",
+                            [(route_id, hub) for hub in stops])
+            cur.executemany("INSERT INTO route_highways VALUES (%s, %s, %s)",
+                            [(route_id, road, area) for road, area in highways])
     conn.commit()
 
 

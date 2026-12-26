@@ -7,7 +7,7 @@ import psycopg
 import pytest
 
 from tracker.config import HUBS
-from tracker.load import create_schema
+from tracker.load import create_schema, load_routes
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -37,6 +37,7 @@ def conn():
         connection.execute("SET search_path TO tracker_test")
         connection.commit()
         create_schema(connection)
+        load_routes(connection)
         yield connection
         connection.rollback()
         connection.execute("DROP SCHEMA tracker_test CASCADE")

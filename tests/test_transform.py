@@ -45,7 +45,8 @@ def test_real_road_events(road_events):
     assert construction["severity"] == "low"  # all lanes open
     assert side_road["severity"] == "low"  # closed, but not a highway
     assert incident["severity"] == "medium"
-    assert closure["severity"] == "high"
+    assert closure["severity"] == "medium"  # closed, but the notice gives a detour
+    assert (closure["direction"], closure["summary"]) == ("E", "closed, detour available")
     assert incident["road"] == "Highway 16"
     assert incident["area"] == "Skeena District"
 
@@ -60,3 +61,17 @@ def test_event_without_roads_or_area(road_events):
     del road_events[0]["roads"], road_events[0]["areas"]
     row = transform_roads(road_events)[0]
     assert (row["road"], row["area"], row["severity"]) == ("Unknown road", "Unknown area", "low")
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("Closed.", "high"), ("Closed. No detour.", "high"), ("Closed. Detour via Highway 7.", "medium"),
+])
+def test_detour_lowers_a_closure(road_events, text, expected):
+    road_events[3]["description"] = text
+    assert transform_roads(road_events)[3]["severity"] == expected
+
+
+def test_major_road_condition_is_not_ignored(road_events):
+    road_events[0]["event_type"] = "ROAD_CONDITION"
+    row = transform_roads(road_events)[0]
+    assert (row["severity"], row["summary"]) == ("medium", "road condition")
